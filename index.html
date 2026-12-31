@@ -106,7 +106,7 @@ kbd { font-family: var(--f-body); font-weight: 700; font-size: 0.85em; border: 1
 .skip-link { all: unset; cursor: pointer; font-family: var(--f-title); font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .skip-link:focus-visible { outline: 3px dashed var(--crayon-blue); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.play { display: grid; grid-template-columns: minmax(0, 1fr) 244px; gap: 28px; align-items: start; }
+.play { display: grid; grid-template-columns: minmax(0, 1fr) 262px; gap: 28px; align-items: start; }
 .board { min-width: 0; position: relative; }
 .canvas-wrap { position: relative; width: 100%; display: flex; justify-content: center; }
 canvas#maze { display: block; touch-action: none; cursor: pointer; border-radius: 4px; }
@@ -126,7 +126,7 @@ canvas#maze, canvas#maze:focus, canvas#maze:focus-visible { outline: none; }
 .finder ul button:focus-visible { outline: 3px dashed var(--crayon-blue); outline-offset: 1px; }
 .finder canvas { width: 46px; height: 46px; }
 .finder .what { font-size: 0.95rem; line-height: 1.25; min-width: 0; overflow-wrap: break-word; }
-.finder .what strong { display: block; font-family: var(--f-title); font-weight: 800; font-size: 1.02rem; }
+.finder .what strong { display: block; font-family: var(--f-title); font-weight: 800; font-size: 0.96rem; }
 .finder .what span { color: var(--ink-soft); }
 .finder .tick { width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 4px; position: relative; }
 .finder li.got .tick::after { content: ""; position: absolute; left: 4px; top: -6px; width: 8px; height: 16px; border: solid var(--crayon-red); border-width: 0 4px 4px 0; transform: rotate(40deg); }
@@ -209,7 +209,7 @@ dialog.full { max-width: min(760px, calc(100vw - 24px)); max-height: calc(100vh 
   .win .card { max-width: none; }
   .holes span { width: 15px; height: 15px; }
   .play { grid-template-columns: minmax(0,1fr); gap: 18px; }
-  .finder ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr)); column-gap: 10px; }
+  .finder ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr)); column-gap: 10px; }
   .finder ul button { grid-template-columns: 44px minmax(0,1fr) 22px; gap: 8px; }
   .finder canvas { width: 44px; height: 44px; }
   .stamp { width: 84px; height: 84px; right: 10px; top: auto; bottom: 56px; border-width: 4px; }
@@ -257,7 +257,7 @@ body:not(.intro-done) h1 .ltr { animation: hop .85s ease-out var(--d), show var(
     <div class="meta">
       <div class="field"><span>Name:</span><span class="line" id="nameLine">Alfred Liu</span></div>
       <div class="field"><span>Date:</span><span class="line" id="dateLine"></span></div>
-      <div class="field score"><span>Found:</span><span class="box" id="scoreBox">0/7</span></div>
+      <div class="field score"><span>Found:</span><span class="box" id="scoreBox">0/9</span></div>
     </div>
 
     <h1 id="title" aria-label="Alfred's Maze">Alfred's Maze</h1>
@@ -271,7 +271,7 @@ body:not(.intro-done) h1 .ltr { animation: hop .85s ease-out var(--d), show var(
           <div class="win" id="win" hidden>
             <div class="card" role="status">
               <h2>You did it!</h2>
-              <p>You found all 7 things and made it to the flag.</p>
+              <p>You found all 9 things and made it to the flag.</p>
               <p>My goal is to build something that a billion people around the world, who have no idea who I am, use like second nature whenever they open their laptops or phones.</p>
               <p class="promise">I promise you it'll happen.</p>
               <p class="thanks">Thanks for visiting!</p>
@@ -337,7 +337,7 @@ body:not(.intro-done) h1 .ltr { animation: hop .85s ease-out var(--d), show var(
 /* ---------------------------------------------------------------
    EDIT ME: everything the maze says about you lives here.
    short = name in the checklist once found
-   type = which drawing to use: golf | laptop | soccer | stopwatch | book | trophy | plane
+   type = which drawing to use: golf | laptop | sprout | goat | soccer | stopwatch | book | trophy | plane
    --------------------------------------------------------------- */
 const ME = { name: "Alfred Liu", kidName: "Alfred" };
 const CONTENT = [
@@ -367,6 +367,30 @@ const CONTENT = [
     ],
     highlights: ["200+ users within 3 days of Armin's launch", "50K+ organic social media views", "tPortal: 100+ daily active users in its first week"],
     links: [{ label: "Visit Armin", href: "https://getarmin.com/" }]
+  },
+  {
+    id: "growthcorps", short: "Growth Corps", type: "sprout", thing: "a sprout",
+    title: "Growth Corps",
+    role: "Business marketing for an AI future. Dec. 2026 to now",
+    summary: "Helps local businesses get found on Google, Google Maps and AI assistants like ChatGPT, by improving the website they already have.",
+    body: [
+      "When someone asks Google or ChatGPT for a good tutor, dentist or bakery nearby, most small businesses never come up. I'm building Growth Corps with a small team to change that, without making anyone rebuild their website.",
+      "It audits a business's site and shows the evidence for everything it finds. Then a team of specialist AI agents, each with one job, writes the fixes and tests them on a copy. The owner approves every change before it goes live."
+    ],
+    highlights: ["Free website audit in about 20 seconds", "63 checks, each with the evidence beside it", "Covers Google search, Maps and AI assistants like ChatGPT, Claude and Gemini"],
+    links: [{ label: "Visit Growth Corps", href: "https://trygrowthcorps.com/" }]
+  },
+  {
+    id: "goata", short: "GOATA GPT", type: "goat", thing: "a goat",
+    title: "GOATA GPT",
+    role: "Web app I built. Dec. 2026",
+    summary: "Are you GOATA or WOATA? Move in front of your phone camera and get a score out of 100 for how you walk, jump and squat.",
+    body: [
+      "GOATA is a way of moving that people online love to rate: feet straight, ankles high, knees out. WOATA is the opposite. There are whole TikTok accounts rating how athletes walk and run. I built an app that rates you.",
+      "You do 8 movements, from the GOATA walk to jumping jacks to reverse lunges, and it tracks your body through the camera and scores your form. Your video stays on your phone. Ranked 1v1 battles are coming next."
+    ],
+    highlights: ["8 movements, one rating out of 100", "Shows where your form is GOATA and where it turns WOATA", "Free, no sign-in needed"],
+    links: [{ label: "Get your GOATA rating", href: "https://goatagpt.com/" }]
   },
   {
     id: "passnplay", short: "PassNPlay", type: "soccer", thing: "a soccer ball",
@@ -507,11 +531,12 @@ function placeItems() {
     if ((x === START[0] && y === START[1]) || (x === FINISH[0] && y === FINISH[1])) continue;
     cells.push({ x, y, dead: openings(x, y).length === 1 });
   }
-  const pool = cells.filter(c => c.dead).length >= CONTENT.length ? cells.filter(c => c.dead) : cells;
+  const dead = cells.filter(c => c.dead); // fill every dead end first, then spread the rest out
   const chosen = [];
   const anchors = [{ x: START[0], y: START[1] }, { x: FINISH[0], y: FINISH[1] }];
   for (let i = 0; i < CONTENT.length; i++) {
     let best = null, bestD = -1;
+    const pool = i < dead.length ? dead : cells;
     for (const c of pool) {
       if (chosen.includes(c)) continue;
       const d = Math.min(...[...anchors, ...chosen].map(a => Math.abs(a.x - c.x) + Math.abs(a.y - c.y)));
@@ -610,6 +635,37 @@ function drawItem(ctx, type, x, y, s, t, colored) {
     const hand = (reduceMotion ? 0.3 : t * 1.4) - Math.PI / 2;
     ctx.save(); ctx.strokeStyle = colored ? RED : INK; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(Math.cos(hand) * r * 0.62, cy + Math.sin(hand) * r * 0.62); ctx.stroke(); ctx.restore();
     ctx.beginPath(); ctx.arc(0, cy, k * 0.035, 0, Math.PI * 2); ctx.fillStyle = INK; ctx.fill();
+  } else if (type === "sprout") {
+    // pot
+    ctx.beginPath(); ctx.moveTo(-k * 0.21, k * 0.16); ctx.lineTo(k * 0.21, k * 0.16); ctx.lineTo(k * 0.15, k * 0.44); ctx.lineTo(-k * 0.15, k * 0.44); ctx.closePath(); ctx.fillStyle = fill("#d9713c"); ctx.fill(); ctx.stroke();
+    // plant, swaying from the soil
+    ctx.save(); ctx.translate(0, k * 0.08); ctx.rotate(reduceMotion ? 0 : Math.sin(t * 2.2) * 0.09);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(k * 0.03, -k * 0.14, 0, -k * 0.28); ctx.stroke();
+    for (const [side, len, up] of [[-1, 0.36, 0.2], [1, 0.4, 0.26]]) {
+      ctx.beginPath(); ctx.moveTo(0, -k * 0.24);
+      ctx.bezierCurveTo(side * k * 0.06, -k * (0.3 + up), side * k * len * 0.8, -k * (0.28 + up), side * k * len, -k * (0.18 + up));
+      ctx.bezierCurveTo(side * k * len, -k * 0.22, side * k * 0.16, -k * 0.16, 0, -k * 0.24);
+      ctx.closePath(); ctx.fillStyle = fill(side < 0 ? "#6cc94f" : GREEN); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+    rr(ctx, -k * 0.26, k * 0.06, k * 0.52, k * 0.13, k * 0.03); ctx.fillStyle = fill("#f08a4b"); ctx.fill(); ctx.stroke();
+  } else if (type === "goat") {
+    const chew = reduceMotion ? 0 : Math.sin(t * 5) * 0.018, ear = reduceMotion ? 0 : Math.sin(t * 2.4) * 0.12;
+    for (const side of [-1, 1]) {
+      // horns
+      ctx.beginPath(); ctx.moveTo(side * k * 0.05, -k * 0.22); ctx.quadraticCurveTo(side * k * 0.08, -k * 0.46, side * k * 0.3, -k * 0.47); ctx.quadraticCurveTo(side * k * 0.2, -k * 0.36, side * k * 0.18, -k * 0.2); ctx.closePath(); ctx.fillStyle = fill("#c9a26a"); ctx.fill(); ctx.stroke();
+      // ears
+      ctx.save(); ctx.translate(side * k * 0.2, -k * 0.1); ctx.rotate(side * (0.3 + ear)); ctx.beginPath(); ctx.ellipse(side * k * 0.13, 0, k * 0.15, k * 0.065, 0, 0, Math.PI * 2); ctx.fillStyle = fill("#ffb9c6"); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+    // beard
+    ctx.beginPath(); ctx.moveTo(-k * 0.09, k * (0.28 + chew)); ctx.lineTo(k * 0.01, k * (0.49 + chew)); ctx.lineTo(k * 0.09, k * (0.28 + chew)); ctx.closePath(); ctx.fillStyle = fill("#d8d2c6"); ctx.fill(); ctx.stroke();
+    // face
+    ctx.beginPath(); ctx.moveTo(-k * 0.22, -k * 0.14); ctx.quadraticCurveTo(-k * 0.2, -k * 0.27, 0, -k * 0.27); ctx.quadraticCurveTo(k * 0.2, -k * 0.27, k * 0.22, -k * 0.14); ctx.quadraticCurveTo(k * 0.2, k * 0.08, k * 0.15, k * (0.22 + chew)); ctx.quadraticCurveTo(k * 0.1, k * (0.34 + chew), 0, k * (0.34 + chew)); ctx.quadraticCurveTo(-k * 0.1, k * (0.34 + chew), -k * 0.15, k * (0.22 + chew)); ctx.quadraticCurveTo(-k * 0.2, k * 0.08, -k * 0.22, -k * 0.14); ctx.closePath(); ctx.fillStyle = fill("#f6f1e6"); ctx.fill(); ctx.stroke();
+    // eyes and nose
+    ctx.fillStyle = INK;
+    for (const side of [-1, 1]) { ctx.beginPath(); ctx.ellipse(side * k * 0.1, -k * 0.05, k * 0.035, k * 0.045, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.lineWidth = Math.max(1, k * 0.035);
+    ctx.beginPath(); ctx.moveTo(-k * 0.05, k * 0.15); ctx.lineTo(0, k * 0.2); ctx.lineTo(k * 0.05, k * 0.15); ctx.moveTo(0, k * 0.2); ctx.lineTo(0, k * (0.26 + chew)); ctx.stroke();
   } else if (type === "book") {
     const flap = reduceMotion ? 0 : Math.sin(t * 2.4) * 0.04;
     // cover
@@ -1072,7 +1128,7 @@ function fitWin() {
   if (card.offsetHeight > canvas.offsetHeight - 16) { w.classList.add("below"); wrap.classList.add("stack"); }
 }
 function win() {
-  if (state.found.size < ITEMS.length) return; // the flag only counts once all 7 are picked up
+  if (state.found.size < ITEMS.length) return; // the flag only counts once everything is picked up
   state.won = true; state.path = []; state.runDir = null; state.held = null; state.heldStack = [];
   $("win").hidden = false; fitWin(); 
   const st = $("stamp"); st.hidden = false; st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop");
@@ -1151,6 +1207,19 @@ kidWrite($("nameLine"), ME.name, true);
 bubbleTitle($("title"));
 // grab keyboard focus right away so arrow keys work the moment the page opens
 try { window.focus(); canvas.focus({ preventScroll: true }); } catch (e) {}
+// always open at the very top: don't restore an old scroll position on reload, and undo any
+// scroll a browser does when the maze takes focus. Stops as soon as the visitor scrolls themselves.
+(function startAtTop() {
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  let userScrolled = false;
+  const mine = () => { userScrolled = true; };
+  for (const ev of ["wheel", "touchmove", "keydown", "pointerdown"]) window.addEventListener(ev, mine, { once: true, passive: true });
+  const top = () => { if (!userScrolled && !location.hash && window.scrollY !== 0) window.scrollTo(0, 0); };
+  top(); requestAnimationFrame(top);
+  window.addEventListener("load", top);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(top);
+  [150, 500, 1200].forEach(ms => setTimeout(top, ms));
+})();
 
 function start(data) {
   if (data && Array.isArray(data.found)) {
